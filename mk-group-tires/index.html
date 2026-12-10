@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MK GROUP TIRES — ვულკანიზაცია, თბილისი</title>
+<meta name="description" content="MK GROUP TIRES ვულკანიზაცია, AleKsandre Tvalchrelidze St 9, თბილისი. 595 57 77 93">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&family=Noto+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+  ТЕМА (меняются только эти переменные для других категорий):
+  --c-primary      основной цвет (кнопки, акценты, ссылки)
+  --c-primary-dark тёмный вариант (hover, тёмные секции, контрастный текст на светлом)
+  --c-accent       второй акцент (звёзды рейтинга, метки)
+  --c-bg           фон страницы
+  --c-surface      фон карточек
+  --c-soft         мягкий фон секций (светлый тон основного цвета)
+  --c-text         основной текст
+  --c-muted        приглушённый текст (контраст >= 4.5:1 на --c-bg)
+  --c-line         линии и рамки
+  --c-hero-overlay затемнение поверх фото в hero (rgba)
+*/
+:root{
+  --c-primary:#374151;
+  --c-primary-dark:#111827;
+  --c-accent:#facc15;
+  --c-bg:#ffffff;
+  --c-surface:#ffffff;
+  --c-soft:#f3f4f6;
+  --c-text:#111827;
+  --c-muted:#4b5563;
+  --c-line:#d1d5db;
+  --c-hero-overlay:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,.82) 100%);
+  --radius:14px;
+  --maxw:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Noto Sans Georgian','Noto Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--c-text);background:var(--c-bg);line-height:1.55;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:var(--c-primary-dark)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+
+/* header */
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.brand{color:#fff;font-weight:800;text-decoration:none;font-size:1rem;letter-spacing:.02em}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;overflow:hidden}
+.lang button{font:inherit;font-size:.85rem;font-weight:600;background:transparent;color:#fff;border:0;padding:6px 14px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--c-primary-dark)}
+.lang button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--c-primary-dark) url(img/02.jpg) center/cover no-repeat;min-height:min(86vh,620px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:var(--c-hero-overlay)}
+.hero .wrap{position:relative;padding-top:88px;padding-bottom:32px;width:100%}
+.cat{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:3px 12px;border-radius:999px;font-size:.85rem;margin:0 0 10px}
+h1{font-size:clamp(2.6rem,12vw,4.6rem);line-height:1.05;margin:0 0 10px;font-weight:800}
+.rating{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:1.1rem;margin:0 0 20px}
+.rating .stars{color:var(--c-accent);font-weight:800;font-size:1.25rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:999px;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn-call{background:var(--c-accent);color:#1a1400}
+.btn-call:hover{filter:brightness(1.07)}
+.btn-ghost{border-color:#fff;color:#fff;background:transparent}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+/* sections */
+section{padding:44px 0}
+section.soft{background:var(--c-soft)}
+h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 6px}
+.sub{color:var(--c-muted);margin:0 0 22px}
+.grid{display:grid;gap:14px}
+.card{background:var(--c-surface);border:1px solid var(--c-line);border-radius:var(--radius);padding:18px}
+.svc h3{margin:0 0 6px;font-size:1.15rem}
+.price{font-weight:800;color:var(--c-primary-dark);margin:0}
+.demo-tag{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--c-muted);background:var(--c-soft);border:1px dashed var(--c-line);padding:2px 8px;border-radius:6px}
+
+/* example list (muted) */
+.example{background:#f4f6f7;border:1px dashed #b7c4cb;border-radius:var(--radius);padding:20px}
+.example h2{font-size:1.2rem;color:var(--c-muted)}
+.example ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;color:var(--c-muted)}
+.example li{padding-left:22px;position:relative}
+.example li::before{content:"○";position:absolute;left:0}
+
+/* gallery */
+.gallery{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.gallery figure{margin:0;border-radius:var(--radius);overflow:hidden;background:var(--c-soft)}
+.gallery img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figure:first-child{grid-column:1/-1}
+.gallery figure:first-child img{aspect-ratio:16/9}
+.gallery.two{grid-template-columns:1fr 1fr}
+.gallery.two figure:first-child{grid-column:auto;grid-row:auto}
+.gallery.two figure:first-child img{aspect-ratio:4/3}
+
+/* reviews */
+.rev{display:flex;flex-direction:column;gap:10px}
+.rev blockquote{margin:0;font-size:1rem;white-space:pre-line}
+.rev .who{margin-top:auto;font-weight:600;color:var(--c-primary-dark);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:.92rem}
+.rev .who a{font-weight:400;font-size:.85rem}
+.rev .st{color:#9a6b00;letter-spacing:2px}
+
+/* contact */
+.info dl{margin:0;display:grid;gap:14px}
+.info dt{font-weight:800;color:var(--c-primary-dark)}
+.info dd{margin:2px 0 0}
+.map{border:0;width:100%;height:320px;border-radius:var(--radius);background:var(--c-soft)}
+
+/* footer */
+.demo{background:var(--c-primary-dark);color:#fff;text-align:center;padding:22px 18px;font-size:.92rem}
+.demo a{color:#fff}
+
+/* sticky call (mobile) */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--c-line);box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+.sticky .btn{width:100%}
+
+@media(min-width:768px){
+  body{padding-bottom:0}
+  .sticky{display:none}
+  .hero{min-height:560px}
+  .grid.c3{grid-template-columns:repeat(3,1fr)}
+  .grid.c2{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .gallery figure:first-child{grid-column:span 2;grid-row:span 2}
+  .gallery figure:first-child img{aspect-ratio:auto}
+  .info{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+  .map{height:380px}
+  section{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="MK GROUP TIRES">MK GROUP TIRES</a>
+    <div class="lang" role="group" aria-label="Language / ენა / Язык">
+      <button type="button" data-lang="ka" aria-pressed="true">KA</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <p class="cat" data-ka="ვულკანიზაცია" data-ru="Шиномонтаж">ვულკანიზაცია</p>
+    <h1>MK GROUP TIRES</h1>
+    <p class="rating">
+      <span class="stars" aria-hidden="true">★ 5,0</span>
+      <span data-ka="რეიტინგი 5,0 · 18 მიმოხილვა Google Maps-ზე" data-ru="Рейтинг 5,0 · 18 отзывов в Google Maps">რეიტინგი 5,0 · 18 მიმოხილვა Google Maps-ზე</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-call" href="tel:+995595577793" data-aria-ka="დარეკვა: 595 57 77 93" data-aria-ru="Позвонить: 595 57 77 93" aria-label="დარეკვა: 595 57 77 93">
+        <span aria-hidden="true">&#9742;</span> <span data-ka="დარეკვა" data-ru="Позвонить">დარეკვა</span>
+      </a>
+      <a class="btn btn-ghost" href="#contact" data-ka="მისამართი" data-ru="Адрес">მისამართი</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 data-ka="მომსახურება" data-ru="Услуги">მომსახურება</h2>
+    <p class="sub" data-ka="დადასტურებული ინფორმაცია Google Maps-ის ბარათიდან" data-ru="Подтверждено карточкой Google Maps">დადასტურებული ინფორმაცია Google Maps-ის ბარათიდან</p>
+    <div class="grid c3">
+      <article class="card svc">
+        <h3 data-ka="ვულკანიზაცია" data-ru="Вулканизация / шиномонтаж">ვულკანიზაცია</h3>
+        <p class="price" data-ka="ფასი — დააზუსტეთ" data-ru="Цена — уточняйте">ფასი — დააზუსტეთ</p>
+        <span class="demo-tag" data-ka="დემო: აქ იქნება თქვენი ფასები" data-ru="демо: здесь будут ваши цены">დემო: აქ იქნება თქვენი ფასები</span>
+      </article>
+    </div>
+
+    <div class="example" style="margin-top:26px">
+      <h2 data-ka="სავარაუდო ჩამონათვალი, ზუსტდება" data-ru="Примерный перечень, уточняется">სავარაუდო ჩამონათვალი, ზუსტდება</h2>
+      <ul>
+        <li data-ka="საბურავების შეცვლა" data-ru="Замена шин">საბურავების შეცვლა</li>
+        <li data-ka="ბალანსირება" data-ru="Балансировка">ბალანსირება</li>
+        <li data-ka="საბურავის შეკეთება" data-ru="Ремонт шин">საბურავის შეკეთება</li>
+        <li data-ka="ზაფხულის/ზამთრის საბურავების გადაცვლა" data-ru="Сезонная замена шин">ზაფხულის/ზამთრის საბურავების გადაცვლა</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="photos">
+  <div class="wrap">
+    <h2 data-ka="ფოტოები" data-ru="Фото">ფოტოები</h2>
+    <p class="sub" data-ka="ფოტოები Google Maps-ის ბარათიდან" data-ru="Фото из карточки Google Maps">ფოტოები Google Maps-ის ბარათიდან</p>
+    <div class="gallery">
+      <figure><img loading="lazy" src="img/02.jpg" alt="MK GROUP TIRES" data-alt-ka="MK GROUP TIRES-ის სამონტაჟო და საბალანსირო დანადგარები" data-alt-ru="Станки для монтажа и балансировки MK GROUP TIRES"></figure>
+      <figure><img loading="lazy" src="img/01.jpg" alt="" data-alt-ka="საბურავების საწყობი" data-alt-ru="Склад шин"></figure>
+      <figure><img loading="lazy" src="img/03.jpg" alt="" data-alt-ka="საბურავი სამონტაჟო დანადგარზე" data-alt-ru="Колесо на шиномонтажном станке"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <h2 data-ka="მიმოხილვები" data-ru="Отзывы">მიმოხილვები</h2>
+    <p class="sub" data-ka="რეალური მიმოხილვები Google Maps-იდან, ორიგინალი" data-ru="Реальные отзывы из Google Maps, без изменений">რეალური მიმოხილვები Google Maps-იდან, ორიგინალი</p>
+    <div class="grid c2">
+      <article class="card rev">
+        <blockquote lang="ru">Отличный сервис. Приятные цены</blockquote>
+        <div class="who"><span>Ivan S.</span><a href="https://www.google.com/maps/place/?q=place_id:ChIJX31mJ10NREAR6oAiVauECU0" target="_blank" rel="noopener">Google Maps</a></div>
+      </article>
+      <article class="card rev">
+        <blockquote lang="ka">საუკეთესო ხარისხი და რაც მთავარია საუკეთესო ფასი ♥️♥️<br>მადლობა MK Groups ✊✊</blockquote>
+        <div class="who"><span>Nika M.</span><a href="https://www.google.com/maps/place/?q=place_id:ChIJX31mJ10NREAR6oAiVauECU0" target="_blank" rel="noopener">Google Maps</a></div>
+      </article>
+      <article class="card rev">
+        <blockquote lang="ka">ძალიან მაგარი მომსახურება👍 …</blockquote>
+        <div class="who"><span>Beqa M.</span><a href="https://www.google.com/maps/place/?q=place_id:ChIJX31mJ10NREAR6oAiVauECU0" target="_blank" rel="noopener">Google Maps</a></div>
+      </article>
+      <article class="card rev">
+        <blockquote lang="ka">იდექლური სერვისი იდეალური მომსახურეობა 💪🏻💪🏻💪🏻💪🏻 …</blockquote>
+        <div class="who"><span>Boris A.</span><a href="https://www.google.com/maps/place/?q=place_id:ChIJX31mJ10NREAR6oAiVauECU0" target="_blank" rel="noopener">Google Maps</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="soft" id="contact">
+  <div class="wrap info">
+    <div>
+      <h2 data-ka="მისამართი და სამუშაო საათები" data-ru="Адрес и часы работы">მისამართი და სამუშაო საათები</h2>
+      <dl>
+        <div>
+          <dt data-ka="მისამართი" data-ru="Адрес">მისამართი</dt>
+          <dd>AleKsandre Tvalchrelidze St 9, Tbilisi</dd>
+        </div>
+        <div>
+          <dt data-ka="სამუშაო საათები" data-ru="Часы работы">სამუშაო საათები</dt>
+          <dd data-ka="ყოველდღე 10:00–20:00" data-ru="Ежедневно 10:00–20:00">ყოველდღე 10:00–20:00</dd>
+        </div>
+        <div>
+          <dt data-ka="ტელეფონი" data-ru="Телефон">ტელეფონი</dt>
+          <dd><a href="tel:+995595577793">595 57 77 93</a></dd>
+        </div>
+      </dl>
+      <p><a href="https://www.google.com/maps/place/?q=place_id:ChIJX31mJ10NREAR6oAiVauECU0" target="_blank" rel="noopener" data-ka="Google Maps-ზე გახსნა" data-ru="Открыть в Google Maps">Google Maps-ზე გახსნა</a></p>
+    </div>
+    <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps — MK GROUP TIRES" src="https://www.google.com/maps?q=AleKsandre+Tvalchrelidze+St+9,+Tbilisi&amp;output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer class="demo">
+  <p style="margin:0" data-ka="დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე." data-ru="Демо-концепт, подготовлен Codenger. Удалим по первой просьбе.">დემო-კონცეფცია, მომზადებულია Codenger-ის მიერ. წავშლით პირველივე თხოვნისთანავე.</p>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-call" href="tel:+995595577793" data-aria-ka="დარეკვა: 595 57 77 93" data-aria-ru="Позвонить: 595 57 77 93" aria-label="დარეკვა: 595 57 77 93">
+    <span aria-hidden="true">&#9742;</span> <span data-ka="დარეკვა" data-ru="Позвонить">დარეკვა</span>
+  </a>
+</div>
+
+<script>
+(function(){
+  var KEY='lang', root=document.documentElement;
+  var titles={ka:'MK GROUP TIRES — ვულკანიზაცია, თბილისი',ru:'MK GROUP TIRES — шиномонтаж, Тбилиси'};
+  function setLang(l){
+    if(l!=='ka'&&l!=='ru')l='ka';
+    root.lang=l;
+    document.title=titles[l];
+    document.querySelectorAll('[data-ka]').forEach(function(el){
+      var t=el.getAttribute('data-'+l); if(t!==null)el.textContent=t;
+    });
+    document.querySelectorAll('[data-aria-ka]').forEach(function(el){
+      el.setAttribute('aria-label',el.getAttribute('data-aria-'+l));
+    });
+    document.querySelectorAll('[data-alt-ka]').forEach(function(el){
+      el.setAttribute('alt',el.getAttribute('data-alt-'+l));
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===l));
+    });
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))});
+  });
+  var saved='ka';
+  try{saved=localStorage.getItem(KEY)||'ka'}catch(e){}
+  setLang(saved);
+})();
+</script>
+</body>
+</html>
