@@ -130,6 +130,97 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 6px}
   section{padding:64px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ===== v2-design: общий слой оформления (одинаковый для всех сайтов, тема — только :root) ===== */
+:root{--sh-sm:0 1px 2px rgba(16,24,40,.06),0 2px 6px rgba(16,24,40,.06);--sh-md:0 14px 32px -12px rgba(16,24,40,.28)}
+section{scroll-margin-top:64px}
+
+/* шапка: прозрачная над фото, плотная при прокрутке */
+.top{position:fixed;transition:background-color .25s,box-shadow .25s}
+.top.scrolled{background:color-mix(in srgb,var(--c-primary-dark) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.2)}
+.brand{display:inline-flex;align-items:center;gap:8px}
+.brand::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--c-accent) 35%,transparent)}
+
+/* hero */
+.hero{min-height:min(92vh,680px)}
+.hero .wrap{padding-bottom:72px}
+.cat{background:var(--c-accent);color:#1a1400;border:0;font-weight:700;padding:5px 14px}
+h1{letter-spacing:-.015em;text-shadow:0 2px 28px rgba(0,0,0,.35)}
+.rating{display:inline-flex;background:rgba(0,0,0,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:8px 16px;border-radius:16px;font-size:1rem}
+.btn{transition:transform .15s,box-shadow .2s,background-color .2s,filter .2s}
+.btn-call{box-shadow:0 10px 24px -8px color-mix(in srgb,var(--c-accent) 80%,transparent)}
+.btn-call:hover{transform:translateY(-2px)}
+
+/* быстрые факты под hero (собираются скриптом из блока контактов) */
+.facts{position:relative;z-index:2;margin-top:-40px}
+.facts-in{display:grid;gap:0;background:var(--c-surface);border-radius:var(--radius);box-shadow:var(--sh-md);border:1px solid var(--c-line);overflow:hidden}
+.facts-in>div{padding:14px 18px;border-top:1px solid var(--c-line)}
+.facts-in>div:first-child{border-top:0}
+.facts dt{font-size:.8rem;font-weight:700;color:var(--c-muted);margin:0 0 2px}
+.facts dd{margin:0;font-weight:700;color:var(--c-text)}
+.facts a{color:var(--c-primary-dark);text-decoration:none}
+#services{padding-top:40px}
+
+/* заголовки секций */
+section h2{position:relative;padding-top:16px}
+section h2::before{content:"";position:absolute;top:0;left:0;width:44px;height:4px;border-radius:4px;background:var(--c-primary)}
+.example h2{padding-top:0}
+.example h2::before{display:none}
+
+/* услуги */
+.card{box-shadow:var(--sh-sm)}
+.card.svc{position:relative;overflow:hidden;padding:22px 20px 20px 24px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card.svc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c-primary)}
+.card.svc:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:color-mix(in srgb,var(--c-primary) 35%,var(--c-line))}
+.svc .price{display:inline-block;margin-top:6px;background:var(--c-soft);padding:4px 12px;border-radius:999px;font-size:.95rem}
+
+/* примерный перечень: чипы, приглушённо */
+.example{background:transparent;border:1.5px dashed var(--c-line)}
+.example ul{display:flex;flex-wrap:wrap;gap:8px}
+.example li{padding:6px 14px;border-radius:999px;background:#f3f5f6;border:1px solid #e1e6e9}
+.example li::before{display:none}
+
+/* галерея */
+.gallery figure{box-shadow:var(--sh-sm)}
+.gallery img{transition:transform .6s ease}
+.gallery figure:hover img{transform:scale(1.04)}
+
+/* отзывы */
+.card.rev{position:relative;border-color:transparent;padding:26px 22px 18px;box-shadow:var(--sh-sm),0 0 0 1px var(--c-line)}
+.card.rev::before{content:"\201C";position:absolute;top:-4px;right:18px;font:800 5.5rem/1 Georgia,serif;color:var(--c-primary);opacity:.14;pointer-events:none}
+.rev .who{padding-top:12px;border-top:1px solid var(--c-line)}
+.rev .av{width:34px;height:34px;border-radius:50%;background:var(--c-primary);color:#fff;display:inline-grid;place-items:center;font-weight:800;font-size:.95rem;flex:none}
+
+/* контакты: тёмный блок */
+#contact{background:var(--c-primary-dark);color:#fff}
+#contact h2{color:#fff}
+#contact h2::before{background:var(--c-accent)}
+#contact dl>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:14px 16px}
+#contact dt{color:var(--c-accent);font-size:.85rem}
+#contact a{color:#fff}
+#contact .info>div>p a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border:2px solid rgba(255,255,255,.7);border-radius:999px;font-weight:700;text-decoration:none}
+#contact .info>div>p a:hover{background:rgba(255,255,255,.12)}
+.map{border:4px solid rgba(255,255,255,.14)}
+.demo{background:color-mix(in srgb,var(--c-primary-dark) 70%,#000)}
+
+/* нижняя кнопка звонка */
+.sticky{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/* появление при прокрутке (только если JS работает) */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:768px){
+  .facts-in{grid-auto-flow:column;grid-auto-columns:1fr}
+  .facts-in>div{border-top:0;border-left:1px solid var(--c-line);padding:18px 22px}
+  .facts-in>div:first-child{border-left:0}
+  #services{padding-top:56px}
+  .rating{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none;transition:none}
+  .gallery img,.card.svc,.btn{transition:none}
+}
+/* ===== /v2-design ===== */
 </style>
 </head>
 <body>
@@ -308,6 +399,47 @@ h2{font-size:clamp(1.5rem,5vw,2.1rem);line-height:1.2;margin:0 0 6px}
   var saved='ka';
   try{saved=localStorage.getItem(KEY)||'ka'}catch(e){}
   setLang(saved);
+})();
+</script>
+<script>
+/* v2-design: шапка при прокрутке, быстрые факты из блока контактов, аватары-инициалы, появление при прокрутке */
+(function(){
+  var d=document, root=d.documentElement;
+  root.classList.add('js');
+  var top=d.querySelector('.top');
+  function onScroll(){ if(top) top.classList.toggle('scrolled', window.scrollY>40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // быстрые факты: копия пунктов из #contact (адрес, часы, телефон) — без новых данных
+  var dl=d.querySelector('#contact dl'), hero=d.querySelector('.hero');
+  if(dl && hero){
+    var box=d.createElement('div'); box.className='facts'; box.setAttribute('aria-hidden','true');
+    var wrap=d.createElement('div'); wrap.className='wrap';
+    var inner=d.createElement('dl'); inner.className='facts-in';
+    Array.prototype.forEach.call(dl.children, function(item){
+      var c=item.cloneNode(true);
+      c.querySelectorAll('a').forEach(function(a){ a.setAttribute('tabindex','-1'); });
+      inner.appendChild(c);
+    });
+    wrap.appendChild(inner); box.appendChild(wrap);
+    hero.parentNode.insertBefore(box, hero.nextSibling);
+  }
+
+  // аватар с первой буквой автора отзыва
+  d.querySelectorAll('.rev .who > span:first-child').forEach(function(s){
+    var ch=(s.textContent||'').trim().charAt(0);
+    if(!ch) return;
+    var av=d.createElement('span'); av.className='av'; av.setAttribute('aria-hidden','true'); av.textContent=ch.toUpperCase();
+    s.parentNode.insertBefore(av, s);
+  });
+
+  // появление при прокрутке
+  var els=d.querySelectorAll('main section:not(.hero) h2, .card, .example, .gallery figure, .info dl > div, .map');
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el, i){ el.classList.add('rv'); el.style.transitionDelay=(i%3)*70+'ms'; io.observe(el); });
 })();
 </script>
 </body>
